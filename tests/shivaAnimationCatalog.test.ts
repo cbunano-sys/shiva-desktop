@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { resolveShivaClipId, SHIVA_MOOD_CLIPS, type ShivaAnimationSet } from '../src/animations/shivaAnimationCatalog';
+import {
+  createShivaSpriteClipCatalog,
+  resolveShivaClipId,
+  SHIVA_MOOD_CLIPS,
+  type ShivaAnimationSet,
+} from '../src/animations/shivaAnimationCatalog';
 import type { SpriteClip } from '../src/animations/spriteAnimator';
 
 const clip = (id: string): SpriteClip => ({ id, frameCount: 36, durationMs: 3000, loop: true });
@@ -13,6 +18,27 @@ describe('Shiva animation catalog', () => {
     expect(Object.keys(SHIVA_MOOD_CLIPS)).toEqual([
       'calm', 'curious', 'happy', 'sleepy', 'listening', 'thinking',
     ]);
+  });
+
+  it('uses the real frame count for each exported emotion', () => {
+    const clips = createShivaSpriteClipCatalog();
+    expect(clips.calm.frameCount).toBe(16);
+    expect(clips.curious.frameCount).toBe(16);
+    expect(clips.happy.frameCount).toBe(14);
+    expect(clips.sleepy.frameCount).toBe(12);
+    expect(clips.listening.frameCount).toBe(16);
+    expect(clips.thinking.frameCount).toBe(16);
+  });
+
+  it('uses a looping three-second cycle by default', () => {
+    for (const mood of Object.values(createShivaSpriteClipCatalog())) {
+      expect(mood.durationMs).toBe(3000);
+      expect(mood.loop).toBe(true);
+    }
+  });
+
+  it('rejects cycles shorter than three seconds', () => {
+    expect(() => createShivaSpriteClipCatalog(2999)).toThrow(/3000/);
   });
 
   it('selects the requested clip when it is available', () => {
