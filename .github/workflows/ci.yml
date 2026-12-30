@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, feat/shiva-rebrand-cleanup]
   pull_request:
     branches: [main]
 
