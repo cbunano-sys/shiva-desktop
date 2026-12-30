@@ -7,7 +7,7 @@ import type { SpriteSheetDefinition } from './spriteSheet';
 export const SHIVA_SPRITE_SHEETS = {
   calm: {
     id: 'calm',
-    src: '/assets/shiva_calm_base.png.png',
+    src: new URL('../../assets/shiva_calm_base.png.png', import.meta.url).href,
     columns: 16,
     rows: 1,
     frameCount: 16,
@@ -17,7 +17,7 @@ export const SHIVA_SPRITE_SHEETS = {
   },
   curious: {
     id: 'curious',
-    src: '/assets/shiva_curious_base.png.png',
+    src: new URL('../../assets/shiva_curious_base.png.png', import.meta.url).href,
     columns: 16,
     rows: 1,
     frameCount: 16,
@@ -27,7 +27,7 @@ export const SHIVA_SPRITE_SHEETS = {
   },
   happy: {
     id: 'happy',
-    src: '/assets/shiva_happy_base.png',
+    src: new URL('../../assets/shiva_happy_base.png', import.meta.url).href,
     columns: 12,
     rows: 1,
     frameCount: 12,
@@ -37,7 +37,7 @@ export const SHIVA_SPRITE_SHEETS = {
   },
   sleepy: {
     id: 'sleepy',
-    src: '/assets/shiva_sleepy_base.png',
+    src: new URL('../../assets/shiva_sleepy_base.png', import.meta.url).href,
     columns: 12,
     rows: 1,
     frameCount: 12,
@@ -47,7 +47,7 @@ export const SHIVA_SPRITE_SHEETS = {
   },
   listening: {
     id: 'listening',
-    src: '/assets/shiva_listening_base.png',
+    src: new URL('../../assets/shiva_listening_base.png', import.meta.url).href,
     columns: 16,
     rows: 1,
     frameCount: 16,
@@ -57,7 +57,7 @@ export const SHIVA_SPRITE_SHEETS = {
   },
   thinking: {
     id: 'thinking',
-    src: '/assets/shiva_thinking_base.png',
+    src: new URL('../../assets/shiva_thinking_base.png', import.meta.url).href,
     columns: 16,
     rows: 1,
     frameCount: 16,
