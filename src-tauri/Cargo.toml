@@ -1,8 +1,8 @@
 [package]
-name = "desk-spider-pet"
+name = "shiva-desktop"
 version = "0.1.0"
-description = "Photorealistic 3D procedural desktop spider pet for Windows"
-authors = ["Desk Spider Pet"]
+description = "Lightweight native desktop companion for Windows"
+authors = ["Shiva Desktop"]
 edition = "2021"
 
 [lib]

@@ -4,9 +4,11 @@ import bmesh
 import bpy
 import mathutils
 
-DL_DIR = r"C:\Users\Admin\.gemini\antigravity\brain\bc460af7-f7c7-44c5-aaec-d404dbb85b59\browser_sandbox\downloads"
-BLEND_BLACK_WIDOW = r"c:\Users\Admin\Desktop\mening-loyihalarim\desk-spider\Black Widow Rigged n' Ready.blend"
-OUT_DIR = r"c:\Users\Admin\Desktop\mening-loyihalarim\desk-spider\public\models"
+# Resolve all paths from this repository so the asset pipeline is not tied to one developer PC.
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DL_DIR = os.environ.get("SHIVA_ASSET_SOURCE_DIR", os.path.join(ROOT_DIR, "assets", "source"))
+BLEND_BLACK_WIDOW = os.path.join(ROOT_DIR, "Black Widow Rigged n' Ready.blend")
+OUT_DIR = os.path.join(ROOT_DIR, "public", "models")
 os.makedirs(OUT_DIR, exist_ok=True)
 
 

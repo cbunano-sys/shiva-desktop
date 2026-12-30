@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Desk Spider Pet",
+  "productName": "Shiva Desktop",
   "version": "0.1.0",
   "identifier": "uz.deskspider.pet",
   "build": {
@@ -15,7 +15,7 @@
       {
         "label": "control",
         "create": false,
-        "title": "Desk Spider Pet — Terrarium",
+        "title": "Shiva Desktop — Settings",
         "url": "control.html",
         "width": 1060,
         "height": 730,
