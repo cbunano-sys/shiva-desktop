@@ -17,6 +17,7 @@ export default defineConfig({
       input: {
         overlay: resolve(import.meta.dirname, 'index.html'),
         control: resolve(import.meta.dirname, 'control.html'),
+        spritePreview: resolve(import.meta.dirname, 'sprite-preview.html'),
       },
     },
   },
