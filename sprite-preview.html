@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shiva Sprite Preview</title>
+  </head>
+  <body>
+    <main class="sprite-preview">
+      <h1>Shiva — Sprite Animation Beta</h1>
+      <p>Local preview of the six exported sprite sheets. Select an emotion to inspect its loop.</p>
+      <nav id="moods" aria-label="Shiva emotions"></nav>
+      <canvas id="preview" width="480" height="320" aria-label="Animated Shiva preview"></canvas>
+      <p id="status" role="status">Loading sprite sheets…</p>
+    </main>
+    <script type="module" src="/src/animations/preview.ts"></script>
+  </body>
+</html>
