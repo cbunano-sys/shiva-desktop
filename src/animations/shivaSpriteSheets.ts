@@ -28,10 +28,10 @@ export const SHIVA_SPRITE_SHEETS = {
   happy: {
     id: 'happy',
     src: new URL('../../assets/shiva_happy_base.png', import.meta.url).href,
-    columns: 12,
+    columns: 14,
     rows: 1,
-    frameCount: 12,
-    frameWidth: 308,
+    frameCount: 14,
+    frameWidth: 264,
     frameHeight: 384,
     displayHeight: 144,
   },
