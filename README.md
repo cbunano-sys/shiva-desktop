@@ -2,7 +2,7 @@
 
 Shiva Desktop es el proyecto para construir una mascota de escritorio nativa para Windows 10/11, basada en Tauri 2 y Rust.
 
-> **Estado:** adaptación en curso. Esta rama prepara la transición desde Desk Spider Pet; todavía no es una versión funcional de Shiva ni un instalador publicable.
+**Estado:** beta técnica del motor de spritesheets. La vista previa de las seis emociones está disponible en `sprite-preview.html`; todavía no sustituye el overlay 3D heredado ni constituye un instalador `.exe` publicable.
 
 ## Objetivo
 
@@ -52,7 +52,7 @@ npm test
 npx tauri dev
 ```
 
-Para compilar el instalador Windows, una vez que la adaptación esté lista:
+Para revisar la beta visual de las seis animaciones:\n\n```powershell\nnpm run dev -- --open /sprite-preview.html\n```\n\nLa página valida al cargar las dimensiones de cada hoja y permite cambiar entre Calm, Curious, Happy, Sleepy, Listening y Thinking. Los PNG originales se mantienen en `assets/`.\n\nPara compilar el instalador Windows, una vez que la adaptación esté lista:
 
 ```powershell
 npx tauri build
