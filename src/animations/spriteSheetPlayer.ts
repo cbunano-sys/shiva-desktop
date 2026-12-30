@@ -6,20 +6,21 @@ export class SpriteSheetPlayer {
   private frame = 0;
   private lastFrameAt = 0;
   private resolveReady!: () => void;
+  private rejectReady!: (error: Error) => void;
   readonly ready: Promise<void>;
 
   constructor(
     readonly sheet: SpriteSheetDefinition,
     private readonly frameIntervalMs = 90,
   ) {
-    this.ready = new Promise((resolve) => { this.resolveReady = resolve; });
+    this.ready = new Promise((resolve, reject) => { this.resolveReady = resolve; this.rejectReady = reject; });
     this.image.onload = () => {
       validateSpriteImageSize(sheet, this.image.naturalWidth, this.image.naturalHeight);
       this.loaded = true;
       this.resolveReady();
     };
     this.image.onerror = () => {
-      throw new Error(`Unable to load Shiva sprite sheet: ${sheet.src}`);
+      this.rejectReady(new Error(`Unable to load Shiva sprite sheet: ${sheet.src}`));
     };
     this.image.src = sheet.src;
   }
