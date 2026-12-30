@@ -5,8 +5,8 @@ import { SHIVA_SPRITE_SHEETS, type ShivaSpriteMood } from './shivaSpriteSheets';
 export type ShivaMood = 'calm' | 'curious' | 'happy' | 'sleepy' | 'listening' | 'thinking';
 
 /**
- * Animation identifiers are stable contracts. Asset paths are intentionally not embedded
- * until the approved transparent sprite exports are added to the repository.
+ * Stable mood identifiers mapped to the six approved transparent SpriteLab exports.
+ * The sheet catalog owns the bundled asset paths and per-frame geometry.
  */
 export const SHIVA_MOOD_CLIPS: Readonly<Record<ShivaMood, string>> = {
   calm: 'calm',
