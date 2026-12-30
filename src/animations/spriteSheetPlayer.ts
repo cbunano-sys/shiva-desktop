@@ -15,9 +15,13 @@ export class SpriteSheetPlayer {
   ) {
     this.ready = new Promise((resolve, reject) => { this.resolveReady = resolve; this.rejectReady = reject; });
     this.image.onload = () => {
-      validateSpriteImageSize(sheet, this.image.naturalWidth, this.image.naturalHeight);
-      this.loaded = true;
-      this.resolveReady();
+      try {
+        validateSpriteImageSize(sheet, this.image.naturalWidth, this.image.naturalHeight);
+        this.loaded = true;
+        this.resolveReady();
+      } catch (error) {
+        this.rejectReady(error instanceof Error ? error : new Error(String(error)));
+      }
     };
     this.image.onerror = () => {
       this.rejectReady(new Error(`Unable to load Shiva sprite sheet: ${sheet.src}`));
