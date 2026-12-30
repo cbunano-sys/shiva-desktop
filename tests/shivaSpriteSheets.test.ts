@@ -36,7 +36,7 @@ describe('Shiva exported sprite sheets', () => {
   it('uses the expected per-template frame counts', () => {
     expect(SHIVA_SPRITE_SHEETS.calm.frameCount).toBe(16);
     expect(SHIVA_SPRITE_SHEETS.curious.frameCount).toBe(16);
-    expect(SHIVA_SPRITE_SHEETS.happy.frameCount).toBe(12);
+    expect(SHIVA_SPRITE_SHEETS.happy.frameCount).toBe(14);
     expect(SHIVA_SPRITE_SHEETS.sleepy.frameCount).toBe(12);
     expect(SHIVA_SPRITE_SHEETS.listening.frameCount).toBe(16);
     expect(SHIVA_SPRITE_SHEETS.thinking.frameCount).toBe(16);
