@@ -31,6 +31,7 @@ for (const mood of SHIVA_SPRITE_MOOD_ORDER) {
 
 let activeMood: ShivaSpriteMood = 'calm';
 let frameHandle = 0;
+let running = false;
 function selectMood(mood: ShivaSpriteMood): void {
   activeMood = mood;
   players.get(mood)?.reset(performance.now());
@@ -48,13 +49,28 @@ function draw(now: number): void {
   ctx!.ellipse(canvas!.width / 2, canvas!.height * .78, 92, 12, 0, 0, Math.PI * 2);
   ctx!.fill();
   players.get(activeMood)?.draw(ctx!, canvas!.width / 2, canvas!.height / 2, now);
-  frameHandle = window.setTimeout(() => requestAnimationFrame(draw), 33);
+  if (running) frameHandle = window.setTimeout(() => requestAnimationFrame(draw), 33);
+}
+
+function startPreview(): void {
+  if (running || document.hidden) return;
+  running = true;
+  requestAnimationFrame(draw);
+}
+
+function stopPreview(): void {
+  running = false;
+  window.clearTimeout(frameHandle);
 }
 selectMood('calm');
 void Promise.all([...players.values()].map((player) => player.ready)).then(() => {
   status.textContent = 'All six sprite sheets loaded and validated.';
-  requestAnimationFrame(draw);
+  startPreview();
 }).catch((error: unknown) => {
   status.textContent = `Sprite validation failed: ${String(error)}`;
 });
-window.addEventListener('pagehide', () => window.clearTimeout(frameHandle), { once: true });
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) stopPreview();
+  else startPreview();
+});
+window.addEventListener('pagehide', stopPreview, { once: true });
