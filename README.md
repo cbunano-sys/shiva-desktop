@@ -52,7 +52,7 @@ npm test
 npx tauri dev
 ```
 
-Para revisar la beta visual de las seis animaciones:\n\n```powershell\nnpm run dev -- --open /sprite-preview.html\n```\n\nLa página valida al cargar las dimensiones de cada hoja y permite cambiar entre Calm, Curious, Happy, Sleepy, Listening y Thinking. Los PNG originales se mantienen en `assets/`.\n\nPara compilar el instalador Windows, una vez que la adaptación esté lista:
+Para revisar la vista previa visual de las seis animaciones:\n\n```powershell\nnpm run dev -- --open /sprite-preview.html\n```\n\nLa página valida al cargar las dimensiones de cada hoja y permite cambiar entre Calm (16 cuadros), Curious (16), Happy (14), Sleepy (12), Listening (16) y Thinking (16). Cada ciclo dura 3 segundos. Los PNG originales se mantienen en `assets/`.\n\nPara compilar el instalador Windows, una vez que la adaptación esté lista:
 
 ```powershell
 npx tauri build
